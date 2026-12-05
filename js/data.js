@@ -58,8 +58,8 @@ window.StayCutData = {
   exampleProject: {
     id: 'proj-edu-ai',
     updatedAt: '2026-12-05',
-    status: 'In Review',
-    stage: 6,
+    status: 'In Progress',
+    stage: 2,
     idea: {
       topic: 'How AI will change education in India',
       roughIdea: 'Explain honestly how AI changes self-study, coaching, and regional language access for Indian students without fear-mongering.',

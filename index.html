@@ -50,66 +50,25 @@
         </button>
       </div>
 
-      <!-- Primary Prominent CTA -->
-      <div class="sidebar-cta-wrap">
-        <button class="btn btn-primary sidebar-create-cta" data-nav="create" data-tooltip="Create Content">
-          <i data-lucide="sparkles"></i><span>Create Content</span>
-        </button>
-      </div>
-
       <nav class="sidebar-nav" id="sidebar-nav">
         <div class="nav-section">
-          <div class="nav-section-label">WORKSPACE</div>
-          <button class="nav-item" data-nav="home" data-tooltip="Home">
+          <button class="nav-item" data-nav="home" data-hub="home" data-tooltip="Home">
             <i data-lucide="home"></i><span>Home</span>
           </button>
-          <button class="nav-item" data-nav="create" data-tooltip="Create Content">
-            <i data-lucide="workflow"></i><span>Create Content</span>
+          <button class="nav-item" data-nav="create" data-hub="create" data-tooltip="Create">
+            <i data-lucide="sparkles"></i><span>Create</span>
           </button>
-          <button class="nav-item" data-nav="projects" data-tooltip="My Projects">
-            <i data-lucide="folder-kanban"></i><span>My Projects</span>
+          <button class="nav-item" data-nav="projects" data-hub="projects" data-tooltip="Projects">
+            <i data-lucide="folder-kanban"></i><span>Projects</span>
           </button>
-          <button class="nav-item" data-nav="language-studio" data-tooltip="Language Studio">
-            <i data-lucide="languages"></i><span>Language Studio</span>
+          <button class="nav-item" data-nav="language-studio" data-hub="languages" data-tooltip="Languages">
+            <i data-lucide="languages"></i><span>Languages</span>
           </button>
-          <button class="nav-item" data-nav="library" data-tooltip="Content Library">
-            <i data-lucide="bookmark"></i><span>Content Library</span>
+          <button class="nav-item" data-nav="script-studio" data-hub="tools" data-tooltip="Tools">
+            <i data-lucide="layers"></i><span>Tools</span>
           </button>
-        </div>
-
-        <div class="nav-section">
-          <div class="nav-section-label">CREATOR TOOLS</div>
-          <button class="nav-item" data-nav="script-studio" data-tooltip="Script Studio">
-            <i data-lucide="file-text"></i><span>Script Studio</span>
-          </button>
-          <button class="nav-item" data-nav="thumbnail-studio" data-tooltip="Thumbnail Studio">
-            <i data-lucide="image"></i><span>Thumbnail Studio</span>
-          </button>
-          <button class="nav-item" data-nav="repurposing" data-tooltip="Content Repurposing">
-            <i data-lucide="repeat"></i><span>Content Repurposing</span>
-          </button>
-          <button class="nav-item" data-nav="calendar" data-tooltip="Content Calendar">
-            <i data-lucide="calendar-days"></i><span>Content Calendar</span>
-          </button>
-        </div>
-
-        <div class="nav-section">
-          <div class="nav-section-label">INTELLIGENCE</div>
-          <button class="nav-item" data-nav="channel-analysis" data-tooltip="Channel Analysis">
-            <i data-lucide="bar-chart-2"></i><span>Channel Analysis</span>
-          </button>
-        </div>
-
-        <div class="nav-section">
-          <div class="nav-section-label">SETTINGS</div>
-          <button class="nav-item" data-nav="creator-voice" data-tooltip="Creator Voice">
-            <i data-lucide="mic"></i><span>Creator Voice</span>
-          </button>
-          <button class="nav-item" data-nav="integrations" data-tooltip="Integrations">
-            <i data-lucide="plug"></i><span>Integrations</span>
-          </button>
-          <button class="nav-item" data-nav="preferences" data-tooltip="Preferences">
-            <i data-lucide="sliders-horizontal"></i><span>Preferences</span>
+          <button class="nav-item" data-nav="creator-voice" data-hub="settings" data-tooltip="Settings">
+            <i data-lucide="settings"></i><span>Settings</span>
           </button>
         </div>
       </nav>
@@ -119,7 +78,7 @@
           <div class="user-avatar" id="sb-avatar">AC</div>
           <div class="user-info">
             <span class="user-name" id="sb-creator-name">Aarav Creates</span>
-            <span class="user-handle" id="sb-creator-lang">मराठी · Demo Account</span>
+            <span class="user-handle" id="sb-creator-lang">मराठी · Demo</span>
           </div>
         </button>
       </div>
@@ -132,29 +91,24 @@
             <i data-lucide="menu"></i>
           </button>
           <div class="topbar-title-group">
-            <span class="topbar-section" id="topbar-section">WORKSPACE</span>
-            <span class="topbar-sep">/</span>
-            <h1 class="topbar-title" id="topbar-title">Create Content</h1>
+            <h1 class="topbar-title" id="topbar-title">Create</h1>
+            <span class="topbar-section hidden" id="topbar-section">WORKSPACE</span>
           </div>
           <span id="engine-status-pill" class="demo-workspace-pill" title="Backend workflow orchestration status">
             <span class="demo-dot"></span>
-            <span id="engine-status-text">DEMO MODE</span>
+            <span id="engine-status-text">DEMO</span>
           </span>
         </div>
 
         <div class="topbar-right">
           <button id="global-search-btn" class="search-trigger" aria-label="Search projects and assets">
             <i data-lucide="search"></i>
-            <span class="search-placeholder">Search projects, scripts...</span>
+            <span class="search-placeholder">Search...</span>
             <kbd class="kbd">Ctrl K</kbd>
           </button>
 
           <button id="theme-toggle-btn" class="icon-btn" title="Toggle Light / Dark Mode" aria-label="Toggle theme">
             <i data-lucide="sun-moon"></i>
-          </button>
-
-          <button id="view-landing-btn" class="btn btn-ghost btn-sm hide-sm" title="View Product Landing Page">
-            Product Tour
           </button>
 
           <button id="new-project-btn" class="btn btn-primary btn-sm">
@@ -164,6 +118,7 @@
         </div>
       </header>
 
+      <div id="hub-subnav-root" class="hub-subnav-root hidden"></div>
       <main id="app-content" class="app-content" tabindex="-1"></main>
 
       <!-- Mobile Bottom Navigation -->

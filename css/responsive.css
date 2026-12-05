@@ -27,6 +27,7 @@
   .search-trigger { min-width: auto; }
   .search-trigger .search-placeholder, .search-trigger .kbd { display: none; }
   .app-content { padding: 20px 18px 90px; }
+  .hub-subnav-root { padding: 14px 18px 0; }
 
   .mobile-bottom-nav {
     display: flex; align-items: center; justify-content: space-around;
