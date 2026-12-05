@@ -1,510 +1,270 @@
 /* ==========================================================================
-   StayCut — Demo Data & Multilingual Templates (Aarav Creates)
+   StayCut — Demo Data (Marathi-First Creator: Aarav Creates)
    ========================================================================== */
 
 window.StayCutData = {
-  workspaces: [
+  creatorPresets: [
     {
-      id: 'ws-aarav',
-      name: 'Aarav Creates',
-      handle: '@aaravcreates',
-      avatar: 'AC',
-      niche: 'Technology, AI & Productivity',
-      languages: ['Hindi', 'English'],
-      subscribers: 148400,
-      totalViews: 9820400,
-      publishedVideos: 164,
-      avgViews: 59880,
-      subGrowth30d: '+6,420',
-      subGrowthPct: '+4.5%',
-      views30d: '812.4K',
-      viewsDeltaPct: '+11.4%',
-      cadence: '2.1 videos / week',
-      demoLabel: 'DEMO WORKSPACE'
+      id: 'cv-marathi-mentor',
+      name: 'Marathi Tech Storyteller (Default)',
+      personality: 'Warm, grounded, clear, encouraging',
+      preferredLanguage: 'Marathi',
+      formality: 'Conversational yet credible',
+      humour: 'Subtle relatable student & daily-life observations',
+      storytellingStyle: 'Question -> Everyday Indian Example -> Honest Trade-Off -> Clear Takeaway',
+      vocabulary: 'सोपी बोलचाल, प्रत्यक्ष उदाहरणे, विश्वासार्ह शब्द',
+      audience: 'Students, young professionals & independent creators across Maharashtra and India',
+      avoid: 'Robotic literal English-to-Marathi translation, clickbait, fake urgency'
     },
     {
-      id: 'ws-marathi-lab',
-      name: 'Aarav Tech Marathi',
-      handle: '@aaravmarathi',
-      niche: 'Regional AI & Career Tech',
-      languages: ['Marathi', 'English'],
-      subscribers: 28900,
-      totalViews: 1410200,
-      publishedVideos: 42,
-      avgViews: 33570,
-      subGrowth30d: '+2,180',
-      subGrowthPct: '+8.1%',
-      views30d: '248.0K',
-      viewsDeltaPct: '+18.2%',
-      cadence: '1.2 videos / week',
-      demoLabel: 'DEMO WORKSPACE'
+      id: 'cv-hindi-explainer',
+      name: 'Crisp Hindi Explainer',
+      personality: 'Direct, thoughtful, practical',
+      preferredLanguage: 'Hindi',
+      formality: 'Friendly Hinglish-ready Hindi',
+      humour: 'Light relatable sarcasm on tech hype',
+      storytellingStyle: 'Real Problem -> Step-by-Step Demo -> Balanced Takeaway',
+      vocabulary: 'सरल हिंदी, रोज़मर्रा के शब्द, बिना किताबी भारीपन',
+      audience: 'Students & indie builders across Tier-1/2/3 India',
+      avoid: 'Overly formal Sanskritized textbook words, fake hype'
+    },
+    {
+      id: 'cv-english-doc',
+      name: 'Editorial English',
+      personality: 'Analytical, calm, structured',
+      preferredLanguage: 'English',
+      formality: 'Modern editorial',
+      humour: 'Minimal dry wit',
+      storytellingStyle: 'Thesis -> Ground Evidence -> Nuanced Synthesis',
+      vocabulary: 'Crisp, specific, zero buzzword fluff',
+      audience: 'Creators, founders, and curious technologists',
+      avoid: 'Smash that like button, insane hack, guaranteed viral'
     }
   ],
 
-  videos: [
-    {
-      id: 'v-101',
-      title: 'I Built My Own Local AI Assistant Without Paying ₹1,600/Month',
-      thumbText: 'FREE LOCAL AI',
-      thumbBg: 'linear-gradient(135deg, #2e1065, #1e3a8a)',
-      date: '2026-11-28',
-      views: 142800,
-      likes: 9420,
-      comments: 618,
-      category: 'AI Workflows',
-      format: 'Deep Dive',
-      language: 'Hindi + English',
-      tier: 'Outlier',
-      duration: '14:22'
-    },
-    {
-      id: 'v-102',
-      title: '5 Notion + AI Systems That Saved Me 12 Hours Every Week',
-      thumbText: '12 HRS SAVED',
-      thumbBg: 'linear-gradient(135deg, #1e1b4b, #312e81)',
-      date: '2026-11-21',
-      views: 88400,
-      likes: 5120,
-      comments: 314,
-      category: 'Productivity',
-      format: 'Tutorial',
-      language: 'English',
-      tier: 'Strong',
-      duration: '11:45'
-    },
-    {
-      id: 'v-103',
-      title: 'Why Most Indian Creators Quit Before 50K Subscribers (Honest Breakdown)',
-      thumbText: 'BEFORE 50K',
-      thumbBg: 'linear-gradient(135deg, #3b0764, #4c1d95)',
-      date: '2026-11-14',
-      views: 116200,
-      likes: 8340,
-      comments: 902,
-      category: 'Creator Economy',
-      format: 'Storytelling',
-      language: 'Hindi',
-      tier: 'Outlier',
-      duration: '16:08'
-    },
-    {
-      id: 'v-104',
-      title: 'Budget Desk Setup 2026: ₹25,000 Clean Minimalist Build',
-      thumbText: '₹25K SETUP',
-      thumbBg: 'linear-gradient(135deg, #0f172a, #1d4ed8)',
-      date: '2026-11-06',
-      views: 64100,
-      likes: 3890,
-      comments: 245,
-      category: 'Gear & Setups',
-      format: 'Showcase',
-      language: 'Hindi + English',
-      tier: 'Average',
-      duration: '10:15'
-    },
-    {
-      id: 'v-105',
-      title: 'AI Coding Tools Tested on a Real Client Project (Cursor vs Windsurf)',
-      thumbText: 'REAL CLIENT TEST',
-      thumbBg: 'linear-gradient(135deg, #172554, #4338ca)',
-      date: '2026-10-29',
-      views: 74900,
-      likes: 4210,
-      comments: 388,
-      category: 'AI Workflows',
-      format: 'Comparison',
-      language: 'English',
-      tier: 'Strong',
-      duration: '15:40'
-    },
-    {
-      id: 'v-106',
-      title: 'Weekly Tech News #42: New Open Models & Smartphone Leaks',
-      thumbText: 'TECH NEWS #42',
-      thumbBg: 'linear-gradient(135deg, #18181b, #3f3f46)',
-      date: '2026-10-22',
-      views: 24300,
-      likes: 1120,
-      comments: 84,
-      category: 'Tech News',
-      format: 'Roundup',
-      language: 'Hindi',
-      tier: 'Underperforming',
-      duration: '08:52'
-    },
-    {
-      id: 'v-107',
-      title: 'How I Script, Edit & Publish 2 Videos a Week as a Solo Creator',
-      thumbText: 'SOLO WORKFLOW',
-      thumbBg: 'linear-gradient(135deg, #311042, #1e40af)',
-      date: '2026-10-14',
-      views: 97600,
-      likes: 6480,
-      comments: 512,
-      category: 'Creator Economy',
-      format: 'Behind the Scenes',
-      language: 'Hindi + English',
-      tier: 'Strong',
-      duration: '13:19'
-    },
-    {
-      id: 'v-108',
-      title: 'Stop Using Generic Prompts: The 4-Part Context Framework',
-      thumbText: '4-PART PROMPT',
-      thumbBg: 'linear-gradient(135deg, #0c4a6e, #3730a3)',
-      date: '2026-10-05',
-      views: 108500,
-      likes: 7310,
-      comments: 429,
-      category: 'AI Workflows',
-      format: 'Framework',
-      language: 'English',
-      tier: 'Outlier',
-      duration: '12:04'
-    }
+  supportedLanguages: [
+    { name: 'Marathi', native: 'मराठी', status: 'Active (Primary Demo)' },
+    { name: 'Hindi', native: 'हिन्दी', status: 'Active' },
+    { name: 'English', native: 'English', status: 'Active' },
+    { name: 'Bengali', native: 'বাংলা', status: 'Coming Soon' },
+    { name: 'Tamil', native: 'தமிழ்', status: 'Coming Soon' },
+    { name: 'Telugu', native: 'తెలుగు', status: 'Coming Soon' },
+    { name: 'Gujarati', native: 'ગુજરાती', status: 'Coming Soon' },
+    { name: 'Punjabi', native: 'ਪੰਜਾਬੀ', status: 'Coming Soon' },
+    { name: 'Kannada', native: 'ಕನ್ನಡ', status: 'Coming Soon' },
+    { name: 'Malayalam', native: 'മലയാളം', status: 'Coming Soon' }
   ],
 
-  analyticsSeries: {
-    '30d': {
-      labels: ['Nov 06', 'Nov 10', 'Nov 14', 'Nov 18', 'Nov 22', 'Nov 26', 'Nov 30', 'Dec 04'],
-      views: [72000, 84500, 118000, 96000, 109400, 102000, 128500, 141200],
-      subs: [142100, 142900, 144100, 144950, 145800, 146600, 147500, 148400],
-      uploads: [1, 0, 1, 0, 1, 0, 1, 1]
+  exampleProject: {
+    id: 'proj-edu-ai',
+    updatedAt: '2026-12-05',
+    status: 'In Review',
+    stage: 6,
+    idea: {
+      topic: 'How AI will change education in India',
+      roughIdea: 'Explain honestly how AI changes self-study, coaching, and regional language access for Indian students without fear-mongering.',
+      reference: 'Contrast Tier-1 coaching access vs small-town students learning in Marathi/Hindi.',
+      audience: 'Students, parents & indie creators in Maharashtra and India',
+      platform: 'YouTube',
+      format: 'Explainer & Storytelling',
+      language: 'Marathi'
     },
-    '90d': {
-      labels: ['Sep W2', 'Sep W4', 'Oct W2', 'Oct W4', 'Nov W1', 'Nov W2', 'Nov W3', 'Nov W4'],
-      views: [195000, 218000, 264000, 241000, 289000, 312000, 348000, 392000],
-      subs: [131000, 133400, 136200, 138900, 141200, 143800, 146100, 148400],
-      uploads: [2, 2, 3, 2, 2, 2, 2, 3]
-    },
-    '12m': {
-      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-      views: [420000, 465000, 510000, 540000, 610000, 585000, 690000, 740000, 790000, 865000, 945000, 812000],
-      subs: [92000, 96500, 101200, 106800, 112400, 117900, 123500, 129100, 134800, 140400, 145600, 148400],
-      uploads: [7, 8, 8, 7, 9, 8, 9, 8, 9, 9, 8, 4]
-    }
-  },
-
-  channelDNA: {
-    mainNiche: 'Applied AI, Personal Productivity & Solo Creator Systems',
-    subNiches: ['Local & Open-Source AI', 'Notion & Workflow Automation', 'Hinglish Creator Education', 'Budget Tech Setups'],
-    audiencePositioning: 'Ambitious students, indie builders, and early-stage Indian creators (18–32) seeking practical workflows without expensive subscriptions.',
-    contentStyle: 'Clear, structured, zero-fluff tutorials blended with candid creator storytelling.',
-    recurringThemes: ['Cost-saving alternatives', 'Real project stress-tests', 'Solo creator systems', 'Hinglish clarity'],
-    publishingPattern: 'Fridays 7:00 PM IST & Tuesdays 6:30 PM IST (Avg 2.1 videos/week)'
-  },
-
-  titleIntelligence: {
-    structures: [
-      { pattern: 'Outcome + Cost/Time Constraint', example: 'I Built X Without Paying ₹1,600/Month', avgViews: '124.5K', share: '34%' },
-      { pattern: 'Numbered System + Benefit', example: '5 Notion + AI Systems That Saved Me 12 Hours', avgViews: '91.2K', share: '28%' },
-      { pattern: 'Contrarian / Honest Breakdown', example: 'Why Most Indian Creators Quit Before 50K', avgViews: '112.0K', share: '22%' },
-      { pattern: 'Generic News Roundup', example: 'Weekly Tech News #42: ...', avgViews: '26.4K', share: '16%' }
+    directions: [
+      {
+        id: 'dir-1',
+        angle: 'वास्तवाची बाजू (Reality Check for Students & Parents)',
+        approach: 'Storytelling + Local Classroom Reality',
+        concept: 'भारतातील शाळा, ट्युशन्स आणि स्पर्धा परीक्षांवर AI चा नेमका परिणाम काय होईल — भीती न घालता प्रामाणिक विश्लेषण.',
+        hook: 'पुढच्या ५ वर्षांत भारतात शिकण्याची पद्धत पूर्णपणे बदलणार आहे — पण शाळा बंद पडणार का?'
+      },
+      {
+        id: 'dir-2',
+        angle: 'संधी आणि धोके (Smart Co-Pilot vs Copy-Paste)',
+        approach: 'Balanced Analytical Explainer',
+        concept: 'जे विद्यार्थी AI चा वापर समजून घेण्यासाठी करतील ते पुढे जातील; फक्त कॉपी-पेस्ट करणारे मागे पडतील.',
+        hook: 'AI शिक्षकांची जागा घेणार नाही — पण AI वापरणारा विद्यार्थी न वापरणाऱ्याच्या पुढे नक्की जाईल.'
+      },
+      {
+        id: 'dir-3',
+        angle: 'सामान्य विद्यार्थ्याची गोष्ट (Tier-2/3 Empowerment)',
+        approach: 'Character-Driven Narrative',
+        concept: 'सातारा किंवा नाशिकमधील एक सामान्य विद्यार्थी AI ट्यूटरच्या मदतीने स्वतःच्या भाषेत अवघड विषय कसा शिकू शकतो.',
+        hook: 'महागड्या कोचिंगशिवाय गावातील विद्यार्थीही आज टॉप लेव्हलचे शिक्षण घेऊ शकतो.'
+      }
     ],
-    avgLengthChars: 54,
-    optimalRangeChars: '46–62 chars',
-    emotionalTriggers: ['Cost anxiety (₹ savings)', 'Time freedom', 'Honest insider reality'],
-    repeatedPhrases: ['Without Paying', 'Real Project', 'Solo Creator', 'Honest Breakdown']
+    selectedDirectionId: 'dir-1',
+    titles: [
+      { id: 't-1', category: 'Educational', title: 'भारतातील शिक्षणाचं भविष्य AI बदलणार?' },
+      { id: 't-2', category: 'Curiosity', title: 'AI मुळे शिक्षण पूर्णपणे बदलणार का?' },
+      { id: 't-3', category: 'Storytelling', title: 'आता शिक्षकांची जागा AI घेणार?' },
+      { id: 't-4', category: 'Documentary', title: 'भारतीय शाळा आणि AI: पुढच्या ५ वर्षांत काय घडणार?' },
+      { id: 't-5', category: 'Emotional', title: 'गावातील विद्यार्थ्यांसाठी AI वरदान ठरणार का?' },
+      { id: 't-6', category: 'Entertaining', title: 'परीक्षा, ट्युशन आणि AI — विद्यार्थ्यांसाठी खरं सत्य!' }
+    ],
+    selectedTitle: 'AI मुळे शिक्षण पूर्णपणे बदलणार का?',
+    generatedForTitle: 'AI मुळे शिक्षण पूर्णपणे बदलणार का?',
+    staleFields: [],
+    approvedFields: {
+      description: true,
+      script: true,
+      hooks: true,
+      shorts: true,
+      thumbnailConcept: true
+    },
+    package: {
+      description: `AI मुळे शिक्षण पूर्णपणे बदलणार का?\n\nया व्हिडिओमध्ये आपण "How AI will change education in India" या विषयावर सोप्या मराठीत चर्चा केली आहे.\n\nतुम्ही या व्हिडिओत काय पहाल:\n00:00 मुख्य प्रश्न आणि सुरुवात\n00:45 भारतातील सद्यस्थिती\n02:15 मराठी विद्यार्थ्यांसाठी AI कसं उपयुक्त ठरतं?\n04:30 कॉपी-पेस्टचा धोका आणि शिक्षकांची भूमिका\n06:15 निष्कर्ष आणि पुढची दिशा`,
+      hooks: [
+        'आपण सगळेच विचारतो — "AI मुळे शिक्षण पूर्णपणे बदलणार का?" आज आपण या प्रश्नाचं उत्तर कोणत्याही अफवेवर नाही, तर प्रत्यक्ष उदाहरणावर शोधणार आहोत.',
+        'पुढच्या ५ वर्षांत भारतात शिकण्याची पद्धत पूर्णपणे बदलणार आहे — पण शाळा बंद पडणार का?',
+        'महागडी ट्युशन नाही, इंग्रजीची भीती नाही — आता प्रत्येक विद्यार्थ्याकडे स्वतःचा AI मार्गदर्शक असू शकतो.'
+      ],
+      outline: [
+        '१. हुक: "AI मुळे शिक्षण पूर्णपणे बदलणार का?" या प्रश्नाची थेट सुरुवात',
+        '२. संदर्भ: भारतातील शाळा आणि ट्युशन्सची सद्यस्थिती',
+        '३. मुख्य उदाहरण: प्रादेशिक भाषेतील विद्यार्थ्यांचा अनुभव',
+        '४. मर्यादा आणि धोके: विचारशक्ती कमी होऊ नये म्हणून काळजी',
+        '५. निष्कर्ष व चर्चा (CTA)'
+      ],
+      talkingPoints: [
+        'रट्टा मारण्याऐवजी संकल्पना समजून घेण्यावर भर',
+        'मराठी व अन्य भारतीय भाषांमधील सोप्या मार्गदर्शनाची उपलब्धता',
+        'शिक्षकांची भूमिका: माहिती देण्यापेक्षा मार्गदर्शन करणे',
+        'जबाबदार वापर (Copy-Paste टाळणे)'
+      ],
+      cta: 'तुम्हाला काय वाटतं? AI मुळे अभ्यास सोपा होईल की आळस वाढेल? कमेंटमध्ये तुमचं प्रामाणिक मत नक्की सांगा!',
+      tags: ['AI in India', 'Marathi Tech', 'Education Future', 'Aarav Creates', 'AI आणि शिक्षण'],
+      thumbnailConcept: {
+        headline: 'शिक्षण बदलणार?',
+        badge: 'AI vs वर्ग',
+        visual: 'एका बाजूला पारंपरिक वही-पुस्तक आणि दुसऱ्या बाजूला चमकणारा AI मार्गदर्शक — स्वच्छ गडद पार्श्वभूमीवर मोठा मराठी मजकूर.',
+        avoidNote: 'Clickbait किंवा अतिशयोक्ती टाळलेली आहे.'
+      },
+      shorts: [
+        {
+          title: 'Short 1: AI शिक्षकांची जागा घेणार का?',
+          script: '३० सेकंदांत खरं उत्तर: AI तुम्हाला उत्तर देईल, पण विचार करायला फक्त शिक्षकच शिकवतात. म्हणून AI हा मदतनीस आहे, पर्याय नाही.'
+        },
+        {
+          title: 'Short 2: मराठीत शिका काहीही!',
+          script: 'इंग्रजी कठीण वाटतं म्हणून विषय सोडू नका — योग्य प्रश्न विचारून आज तुम्ही कोणताही तांत्रिक विषय मराठीत समजू शकता.'
+        }
+      ],
+      communityPost: 'नवीन व्हिडिओ: "AI मुळे शिक्षण पूर्णपणे बदलणार का?" — तुम्ही तुमच्या अभ्यासात AI कशासाठी वापरता? कमेंटमध्ये सांगा!',
+      socialCaptions: 'एकच कल्पना, आपल्या भाषेत प्रभावी सादरीकरण. "AI मुळे शिक्षण पूर्णपणे बदलणार का?" — पूर्ण व्हिडिओ आता चॅनेलवर.',
+      scriptSections: {
+        hook: 'आपण सगळेच विचारतो — "AI मुळे शिक्षण पूर्णपणे बदलणार का?" आज आपण या प्रश्नाचं उत्तर कोणत्याही अफवेवर नाही, तर प्रत्यक्ष उदाहरणावर शोधणार आहोत.',
+        introduction: 'नमस्कार मंडळी, मी आरव. आजचा विषय आहे भारतातील शिक्षण आणि AI. गेल्या काही वर्षांत इंटरनेटमुळे माहिती मिळाली, पण आता AI मुळे वैयक्तिक मार्गदर्शन मिळायला लागलं आहे.',
+        mainStory: 'पूर्वी एखादी संकल्पना समजली नाही तर विद्यार्थी वर्गात विचारायला संकोच करायचे. पण आज मराठीत, हिंदीत किंवा इंग्रजीत AI ट्यूटर तेच गणित किंवा विज्ञान १० वेळा वेगळ्या उदाहरणांतून समजावून सांगू शकतो — तेही न थकता.',
+        examples: 'समजा सातारा किंवा नाशिकमधील एक विद्यार्थी कोडिंग शिकतोय. त्याला एरर आला, तर AI फक्त उत्तर देत नाही, तर चूक कुठे झाली हे त्याच्या भाषेत समजावून सांगतं. पण इथे एक मोठा धोका आहे — फक्त कॉपी-पेस्ट केलं, तर शिकणंच थांबेल.',
+        transitions: 'आता महत्त्वाचा प्रश्न: मग शिक्षकांची भूमिका काय राहील? तंत्रज्ञान कितीही पुढे गेलं, तरी विद्यार्थ्याला प्रेरणा देणं आणि योग्य दिशा दाखवणं हे फक्त माणूस शिक्षकच करू शकतो.',
+        conclusion: 'थोडक्यात सांगायचं तर, AI शिक्षण संपवणार नाही — तर जे विद्यार्थी आणि शिक्षक हे साधन स्मार्टपणे वापरतील, त्यांच्यासाठी शिकण्याचा वेग दुपटीने वाढेल.',
+        cta: 'तुम्हाला काय वाटतं? AI मुळे अभ्यास सोपा होईल की आळस वाढेल? कमेंटमध्ये तुमचं प्रामाणिक मत नक्की सांगा!'
+      }
+    },
+    adaptations: {
+      Hindi: {
+        adaptedText: 'हम सबके मन में एक ही सवाल है — क्या AI भारत में पढ़ाई का तरीका हमेशा के लिए बदल देगा? आज हम इसका जवाब किसी अफवाह से नहीं, बल्कि असली उदाहरणों से समझेंगे।\n\nपहले अगर क्लास में कोई बात समझ नहीं आती थी, तो छात्र झिझक की वजह से पूछ नहीं पाते थे। लेकिन आज वही कॉन्सेप्ट अपनी भाषा में दस बार अलग-अलग उदाहरणों के साथ समझा जा सकता है।\n\nध्यान रखने वाली बात बस इतनी है: अगर हम सिर्फ कॉपी-पेस्ट करेंगे तो सीखना रुक जाएगा, लेकिन अगर AI को एक स्मार्ट साथी बनाएंगे तो पढ़ाई दोगुनी तेज़ होगी।\n\nमशीन जानकारी दे सकती है, पर सही दिशा और हौसला सिर्फ एक शिक्षक ही दे सकता है। आपकी क्या राय है? कमेंट में जरूर बताएं!',
+        culturalNotes: [
+          'Used natural spoken Hindi cadence instead of word-for-word Marathi translation.',
+          'Adapted "संकोच करायचे" into natural Hindi "झिझक की वजह से".'
+        ]
+      },
+      English: {
+        adaptedText: 'Everyone is asking the same question: Will AI completely change how India learns? Today let us skip the hype and look at real everyday classrooms.\n\nFor years, students hesitated to raise their hand when a concept did not click the first time. Today, an AI tutor can walk through that exact problem ten different ways in your own language — patiently and without judgment.\n\nThe real catch is simple: copy-pasting answers kills curiosity, while using AI to question and test yourself doubles how fast you learn.\n\nTechnology can deliver information, yet only a real teacher builds discipline, confidence, and direction. What is your honest take? Drop it in the comments.',
+        culturalNotes: [
+          'Preserved rhetorical pacing and mentor warmth in clean, idiomatic English.',
+          'Kept the tier-2 classroom empathy intact without textbook stiffness.'
+        ]
+      }
+    },
+    versions: [
+      { id: 'ver-1', label: 'v1 · Initial Marathi Package', timestamp: '2026-12-05 08:10', title: 'AI मुळे शिक्षण पूर्णपणे बदलणार का?' }
+    ]
   },
 
-  contentGaps: [
+  secondaryProjects: [
     {
-      topic: 'Regional Language AI Dubbing & Subtitling Workflows',
-      category: 'Creator Economy',
-      reason: 'High search interest from Hindi/Marathi creators; 0 videos on your channel cover end-to-end localization.',
-      experiment: 'Publish a 12-minute case study testing Hindi-to-Marathi workflow with real audio examples.'
-    },
-    {
-      topic: 'Offline Productivity Stack for Tier-2/3 Students',
-      category: 'Productivity',
-      reason: 'Comment analysis shows frequent requests for low-RAM laptop & mobile-first workflows.',
-      experiment: 'Create a "₹0 Student AI Stack on an 8GB Laptop" tutorial.'
-    },
-    {
-      topic: 'Monthly Creator Revenue & Tool Stack Transparency',
-      category: 'Creator Economy',
-      reason: 'Your "Solo Workflow" & "Before 50K" videos over-indexed on comments (+180% vs channel average).',
-      experiment: 'Launch a quarterly "Solo Creator Ledger" series.'
+      id: 'proj-local-ai',
+      updatedAt: '2026-12-01',
+      status: 'Published',
+      stage: 7,
+      idea: {
+        topic: 'Running Free Local AI on an 8GB Laptop',
+        roughIdea: 'Show Indian students how to run offline open models without paying ₹1,600/month.',
+        reference: '8GB RAM benchmark in Marathi + Hinglish.',
+        audience: 'Students & indie devs',
+        platform: 'YouTube',
+        format: 'Deep Dive Demo',
+        language: 'Marathi'
+      },
+      directions: [
+        { id: 'd-loc-1', angle: '₹0 Offline AI Setup', approach: 'Practical Live Test', concept: '8GB लॅपटॉपवर मोफत AI चालवून दाखवणे.', hook: 'दरमहा ₹1,600 वाचवा.' }
+      ],
+      selectedDirectionId: 'd-loc-1',
+      titles: [{ id: 'tl-1', category: 'Curiosity', title: 'दरमहा ₹१,६०० वाचवा: साध्या लॅपटॉपवर मोफत AI कसे चालवायचे?' }],
+      selectedTitle: 'दरमहा ₹१,६०० वाचवा: साध्या लॅपटॉपवर मोफत AI कसे चालवायचे?',
+      generatedForTitle: 'दरमहा ₹१,६०० वाचवा: साध्या लॅपटॉपवर मोफत AI कसे चालवायचे?',
+      staleFields: [],
+      approvedFields: { description: true, script: true, hooks: true, shorts: true, thumbnailConcept: true },
+      package: {
+        description: 'साध्या 8GB लॅपटॉपवर ऑफलाइन AI चालवण्याचा संपूर्ण डेमो.',
+        hooks: ['जर तुम्ही दरमहा AI वर ₹१,६०० खर्च करत असाल, तर हा व्हिडिओ तुमचे पैसे वाचवेल.'],
+        outline: ['१. हुक', '२. सेटअप', '३. स्पीड टेस्ट', '४. निष्कर्ष'],
+        talkingPoints: ['ऑफलाइन प्रायव्हसी', 'शून्य सबस्क्रिप्शन खर्च'],
+        cta: 'तुमच्या लॅपटॉपची RAM कमेंटमध्ये सांगा!',
+        tags: ['Local AI', 'Marathi Tech'],
+        thumbnailConcept: { headline: 'मोफत AI!', badge: 'NO ₹1,600/MO', visual: 'Laptop + 8GB RAM badge', avoidNote: 'Clean layout' },
+        shorts: [{ title: 'Short: 8GB लॅपटॉपवर AI?', script: 'हो, इंटरनेटशिवायही चालतं — पहा कसं.' }],
+        communityPost: 'नवीन डेमो व्हिडिओ पाहिला का?',
+        socialCaptions: 'साध्या लॅपटॉपवर मोफत लोकल AI.',
+        scriptSections: {
+          hook: 'जर तुम्ही दरमहा AI वर ₹१,६०० खर्च करत असाल, तर हा व्हिडिओ तुमचे पैसे वाचवेल.',
+          introduction: 'आज आपण 8GB RAM असलेल्या सामान्य लॅपटॉपवर लोकल AI टेस्ट करणार आहोत.',
+          mainStory: 'हल्ली अनेक छोटे क्रिएटर्स डॉलर्समधील प्लॅन घेऊ शकत नाहीत.',
+          examples: 'मी स्वतः ३ वेगवेगळी कामे ऑफलाइन चालवून पाहिली.',
+          transitions: 'पण एक मर्यादा नक्की आहे — स्पीड थोडा मध्यम असतो.',
+          conclusion: 'रोजच्या ड्राफ्टिंगसाठी हा पर्याय उत्तम आहे.',
+          cta: 'कमेंटमध्ये तुमचा अनुभव सांगा!'
+        }
+      },
+      adaptations: {},
+      versions: [{ id: 'ver-loc-1', label: 'v1 · Published', timestamp: '2026-12-01 18:00', title: 'दरमहा ₹१,६०० वाचवा: साध्या लॅपटॉपवर मोफत AI कसे चालवायचे?' }]
     }
   ],
 
-  recommendations: [
-    {
-      id: 'rec-1',
-      title: 'Retire Weekly Tech News Roundups; Reallocate Slot to Applied AI Case Studies',
-      priority: 'High',
-      explanation: 'Tech News roundups average 24.3K views (-59% below channel average), while Applied AI workflows average 108.7K views.',
-      observations: ['Last 3 news roundups had the lowest engagement rate (4.2% vs 6.9% average)', 'AI workflow videos drive 3.4x more comments'],
-      hypothesis: 'Replacing the bi-weekly news slot with one real-world AI build may lift monthly channel views by 18–25% (hypothesis based on historical format performance).',
-      nextAction: 'Generate 5 Applied AI video ideas in AI Studio'
-    },
-    {
-      id: 'rec-2',
-      title: 'Standardize Hinglish Title + Cost-Anchor Framing',
-      priority: 'High',
-      explanation: 'Titles mentioning concrete ₹ savings or hours saved outperform abstract tool names by 1.9x on this channel.',
-      observations: ['"Without Paying ₹1,600/Month" reached 142.8K views', '"Saved Me 12 Hours" reached 88.4K views'],
-      hypothesis: 'Testing cost or time anchors in your next 4 titles could improve browse click-appeal without resorting to clickbait.',
-      nextAction: 'Open Title Lab to test variations'
-    },
-    {
-      id: 'rec-3',
-      title: 'Launch a 3-Part "Solo Creator OS" Series',
-      priority: 'Medium',
-      explanation: 'Your solo workflow video drove 512 comments asking for templates on scripting, editing, and scheduling.',
-      observations: ['High repeat-viewer sentiment in comments', 'Strong overlap with Notion + AI audience'],
-      hypothesis: 'A structured 3-part series may increase multi-video session depth across your library.',
-      nextAction: 'Add 3-part series to Content Planner'
-    }
-  ],
+  channelAnalysisDemo: {
+    channelName: 'Aarav Creates',
+    handle: '@aaravcreates',
+    primaryLanguage: 'Marathi (with Hindi & English reach)',
+    subscribers: '48.2K (Demo)',
+    avgViews: '31.4K (Demo)',
+    videos: [
+      { title: 'AI मुळे शिक्षण पूर्णपणे बदलणार का? (Draft)', category: 'AI & Society', views: 'Planned', signal: 'High Potential' },
+      { title: 'दरमहा ₹१,६०० वाचवा: साध्या लॅपटॉपवर मोफत AI', category: 'Practical AI', views: '64.2K', signal: 'Outlier' },
+      { title: 'मराठी क्रिएटर्ससाठी स्क्रिप्ट लिहिण्याची सोपी पद्धत', category: 'Creator Craft', views: '41.8K', signal: 'Strong' },
+      { title: 'साप्ताहिक टेक बातम्या #१८', category: 'Tech News', views: '9.4K', signal: 'Low' }
+    ],
+    observations: [
+      'Natural Marathi explainers around cost-saving and education outperform generic tech news by 4.5x.',
+      'Question-led Marathi titles (40–55 characters) receive stronger comment discussions.',
+      'Audience frequently requests Hindi & English versions of your best Marathi deep-dives.'
+    ],
+    opportunities: [
+      'How AI will change education in India (Marathi + Hindi + English multi-release)',
+      'AI tools for small-town freelancers in Maharashtra',
+      'Voice-note to Marathi script workflow for solo creators'
+    ]
+  },
 
-  researchTopics: [
-    {
-      id: 'res-1',
-      topic: 'Local AI Models on 8GB RAM Laptops in 2026',
-      category: 'AI Workflows',
-      relevance: 'High',
-      angle: 'Practical benchmark in Hindi + English for students who cannot afford cloud GPU/API bills.',
-      ideas: [
-        'Best Local AI Models for 8GB Laptops (Tested Live)',
-        'Can a ₹45,000 Laptop Run Private AI Offline?'
-      ],
-      questions: [
-        'Which quantized model runs smoothly without heating?',
-        'How does Hindi/English prompt quality compare to cloud models?'
-      ]
-    },
-    {
-      id: 'res-2',
-      topic: 'YouTube Packaging System for Regional Creators',
-      category: 'Creator Economy',
-      relevance: 'High',
-      angle: 'How Hindi & Marathi creators can design clean thumbnails and curiosity titles without copying Western clickbait.',
-      ideas: [
-        'How to Write Hindi YouTube Titles That Actually Get Clicked',
-        '3 Thumbnail Mistakes Small Indian Tech Channels Make'
-      ],
-      questions: [
-        'Should Hinglish titles use Devanagari or Roman script?',
-        'How many words belong on a mobile-readable thumbnail?'
-      ]
-    },
-    {
-      id: 'res-3',
-      topic: 'Automating Freelance Client Proposals with AI + Notion',
-      category: 'Productivity',
-      relevance: 'Medium',
-      angle: 'End-to-end workflow from discovery call notes to PDF proposal in 10 minutes.',
-      ideas: [
-        'My 10-Minute AI Proposal System for Indian Freelancers',
-        'Stop Writing Proposals From Scratch: Build This Notion Hub'
-      ],
-      questions: [
-        'How to keep proposals sounding human and personal?',
-        'What pricing tiers work best for Indian vs international clients?'
-      ]
-    },
-    {
-      id: 'res-4',
-      topic: 'Voice-First Note Taking for Multilingual Creators',
-      category: 'Productivity',
-      relevance: 'Medium',
-      angle: 'Capture video ideas in Hindi/Marathi voice notes and turn them into structured English/Hinglish outlines.',
-      ideas: [
-        'Capture 10x More Video Ideas Using Voice Notes + AI',
-        'My Bilingual Second Brain Setup (Hindi + English)'
-      ],
-      questions: [
-        'Which transcription tools handle Indian accents accurately?',
-        'How to organize raw voice memos into a weekly script queue?'
-      ]
-    }
-  ],
-
-  competitors: [
-    {
-      id: 'comp-1',
-      name: 'Vikram Tech Lab',
-      handle: '@vikramtechlab',
-      subs: '215K (Demo)',
-      cadence: '3.0 videos / week',
-      avgViews: '74K',
-      topCategory: 'AI Tools & Gadget Reviews',
-      titlePattern: 'Tool Showdowns ("X vs Y: Honest Indian Review")',
-      recentUploads: [
-        { title: 'Top 7 Free AI Tools for Students in 2026', views: '132K', date: '3 days ago' },
-        { title: 'Why I Switched Back to Android From iPhone', views: '94K', date: '6 days ago' }
-      ],
-      opportunity: 'Vikram focuses heavily on tool lists; you can win with deeper end-to-end project builds.'
-    },
-    {
-      id: 'comp-2',
-      name: 'Code & Chai',
-      handle: '@codeandchai',
-      subs: '112K (Demo)',
-      cadence: '1.5 videos / week',
-      avgViews: '51K',
-      titlePattern: 'Career & Coding Roadmaps ("How to Land X in 2026")',
-      recentUploads: [
-        { title: 'Build a SaaS in One Weekend Using AI Agents', views: '88K', date: '5 days ago' },
-        { title: 'Is Web Dev Still Worth Learning?', views: '63K', date: '12 days ago' }
-      ],
-      opportunity: 'Rarely covers non-coding productivity or creator operations — clear whitespace for your Notion/Creator OS angle.'
-    },
-    {
-      id: 'comp-3',
-      name: 'Neha Digital',
-      handle: '@nehadigital',
-      subs: '178K (Demo)',
-      cadence: '2.0 videos / week',
-      avgViews: '68K',
-      titlePattern: 'Creator Growth & Monetization Stories',
-      recentUploads: [
-        { title: 'How Much YouTube Paid Me for 1M Views in India', views: '164K', date: '4 days ago' },
-        { title: 'Faceless Channel Reality Check 2026', views: '79K', date: '9 days ago' }
-      ],
-      opportunity: 'Strong on monetization, lighter on technical AI production workflows.'
-    }
-  ],
-
-  initialKanban: [
-    { id: 'task-1', title: 'Local AI on 8GB Laptop: Real Benchmark', stage: 'Script', priority: 'High', due: '2026-12-08', category: 'AI Workflows', notes: 'Need screen recording of RAM usage + Hindi voiceover intro.' },
-    { id: 'task-2', title: 'Hindi + Marathi Title Packaging Guide', stage: 'Outline', priority: 'High', due: '2026-12-11', category: 'Creator Economy', notes: 'Compare 6 real title pairs.' },
-    { id: 'task-3', title: '₹0 Student AI Stack (No Paid Subscriptions)', stage: 'Research', priority: 'Medium', due: '2026-12-15', category: 'Productivity', notes: 'Verify free tier limits for 4 tools.' },
-    { id: 'task-4', title: 'My Solo Creator Notion + StayCut Workflow', stage: 'Editing', priority: 'High', due: '2026-12-06', category: 'Creator Economy', notes: 'B-roll + chapter markers remaining.' },
-    { id: 'task-5', title: '10-Min AI Freelance Proposal System', stage: 'Idea', priority: 'Low', due: '2026-12-19', category: 'Productivity', notes: 'Collect 2 sample client briefs.' },
-    { id: 'task-6', title: 'Stop Using Generic Prompts (Part 2: Video)', stage: 'Recording', priority: 'Medium', due: '2026-12-09', category: 'AI Workflows', notes: 'A-roll ready, record screen demos.' },
-    { id: 'task-7', title: 'Bilingual Second Brain Setup (Hindi + EN)', stage: 'Scheduled', priority: 'Medium', due: '2026-12-07', category: 'Productivity', notes: 'Scheduled for Sunday 7 PM IST.' },
-    { id: 'task-8', title: 'I Built My Own Local AI Assistant', stage: 'Published', priority: 'High', due: '2026-11-28', category: 'AI Workflows', notes: '142.8K views — outlier performer.' }
+  initialLibrary: [
+    { id: 'lib-1', type: 'Title', language: 'Marathi', title: 'AI मुळे शिक्षण पूर्णपणे बदलणार का?', content: 'Project: How AI will change education in India | Curiosity', favorite: true, createdAt: '2026-12-05' },
+    { id: 'lib-2', type: 'Hook', language: 'Marathi', title: 'Education AI 5-Sec Hook', content: 'पुढच्या ५ वर्षांत भारतात शिकण्याची पद्धत पूर्णपणे बदलणार आहे — पण शाळा बंद पडणार का?', favorite: true, createdAt: '2026-12-05' },
+    { id: 'lib-3', type: 'Script', language: 'Hindi', title: 'AI और भारत में शिक्षा (Adapted Script)', content: 'हम सबके मन में एक ही सवाल है — क्या AI भारत में पढ़ाई का तरीका हमेशा के लिए बदल देगा?', favorite: false, createdAt: '2026-12-05' }
   ],
 
   initialCalendar: [
-    { id: 'cal-1', date: '2026-12-06', title: 'Solo Creator Notion Workflow', category: 'Creator Economy', status: 'Editing' },
-    { id: 'cal-2', date: '2026-12-07', title: 'Bilingual Second Brain Setup', category: 'Productivity', status: 'Scheduled' },
-    { id: 'cal-3', date: '2026-12-10', title: 'Local AI on 8GB Laptop', category: 'AI Workflows', status: 'Scripting' },
-    { id: 'cal-4', date: '2026-12-14', title: 'Hindi + Marathi Title Packaging', category: 'Creator Economy', status: 'Outline' },
-    { id: 'cal-5', date: '2026-12-18', title: '₹0 Student AI Stack', category: 'Productivity', status: 'Research' }
-  ],
-
-  initialLibrary: [
-    {
-      id: 'lib-1',
-      type: 'Title',
-      title: 'I Ran a Full AI Assistant on an ₹45,000 Laptop (No Internet Needed)',
-      category: 'AI Workflows',
-      language: 'English',
-      favorite: true,
-      createdAt: '2026-12-02',
-      content: 'Style: Curiosity | 66 chars | Paired with "OFFLINE AI" thumbnail concept.'
-    },
-    {
-      id: 'lib-2',
-      type: 'Hook',
-      title: 'Local AI 5-Second Hook (Hindi)',
-      category: 'AI Workflows',
-      language: 'Hindi',
-      favorite: true,
-      createdAt: '2026-12-01',
-      content: 'हर महीने ₹1,600 AI subscription पर खर्च करना बंद कीजिए — आज मैं आपको अपने पुराने लैपटॉप पर बिल्कुल फ्री लोकल AI चलाकर दिखाता हूँ।'
-    },
-    {
-      id: 'lib-3',
-      type: 'Script',
-      title: 'Local AI on 8GB Laptop — Intro & Setup Draft',
-      category: 'AI Workflows',
-      language: 'Hindi',
-      favorite: false,
-      createdAt: '2026-12-03',
-      content: '[HOOK] हर महीने ₹1,600 बचाइए...\n[CONTEXT] ज़्यादातर लोगों को लगता है local AI के लिए महँगा GPU चाहिए...\n[DEMO] चलिए 8GB RAM वाले laptop पर live test करते हैं।'
-    },
-    {
-      id: 'lib-4',
-      type: 'Idea',
-      title: '3-Part Solo Creator OS Series',
-      category: 'Creator Economy',
-      language: 'English',
-      favorite: true,
-      createdAt: '2026-11-29',
-      content: 'Part 1: Idea & Research Capture -> Part 2: Scripting & Packaging -> Part 3: Batch Recording & Repurposing.'
-    },
-    {
-      id: 'lib-5',
-      type: 'Research',
-      title: 'Regional Packaging Notes (Marathi + Hindi)',
-      category: 'Creator Economy',
-      language: 'Marathi',
-      favorite: false,
-      createdAt: '2026-11-27',
-      content: 'मराठी आणि हिंदी दर्शकांसाठी साधी, स्पष्ट आणि विश्वासार्ह शीर्षके अधिक चांगली कामगिरी करतात.'
-    }
-  ],
-
-  brandVoicePresets: [
-    {
-      id: 'bv-practical',
-      name: 'Practical Mentor (Default)',
-      tone: 'Clear, grounded, encouraging',
-      style: 'Direct & structured with real examples',
-      language: 'Hindi + English',
-      audience: 'Indian students, indie builders & growing creators',
-      vocab: 'Practical, tested, zero-fluff, step-by-step, real numbers',
-      avoid: 'Insane, crazy hack, guaranteed viral, overnight success',
-      storytelling: 'Problem -> Real test -> Honest trade-offs -> Actionable takeaway'
-    },
-    {
-      id: 'bv-docu',
-      name: 'Crisp Documentary',
-      tone: 'Analytical, calm, investigative',
-      style: 'Narrative-driven with clear pacing',
-      language: 'English',
-      audience: 'Tech-curious professionals & founders',
-      vocab: 'Breakdown, evidence, pattern, trade-off, signal',
-      avoid: 'Smash that like button, guys, insane, mind-blowing',
-      storytelling: 'Mystery -> Data observation -> Case study -> Synthesis'
-    },
-    {
-      id: 'bv-marathi',
-      name: 'Friendly Regional Guide (Marathi)',
-      tone: 'Warm, relatable, clear',
-      style: 'Conversational Marathi with natural tech terms',
-      language: 'Marathi',
-      audience: 'Maharashtra students & emerging regional creators',
-      vocab: 'सोपे, प्रत्यक्ष, वेळ वाचवणारे, स्वतः करून पहा',
-      avoid: 'किचकट तांत्रिक शब्द, अतिशयोक्ती',
-      storytelling: 'दैनंदिन अडचण -> सोपा उपाय -> थेट प्रात्यक्षिक'
-    }
-  ],
-
-  integrations: [
-    {
-      id: 'int-youtube',
-      name: 'YouTube Data & Studio',
-      description: 'Sync public channel metrics, video catalog, comments, and scheduled uploads.',
-      status: 'Configuration required',
-      account: 'Demo Mode (@aaravcreates)',
-      scopes: ['youtube.readonly', 'yt-analytics.readonly (future)']
-    },
-    {
-      id: 'int-gemini',
-      name: 'Google Gemini API',
-      description: 'Powers multilingual ideation, title testing, hook crafting, and script structuring.',
-      status: 'Connected (Simulated)',
-      account: 'Simulated Studio Engine',
-      scopes: ['gemini-2.5-pro (simulated)', 'multilingual-generation']
-    },
-    {
-      id: 'int-gcloud',
-      name: 'Google Cloud Storage',
-      description: 'Store thumbnail assets, raw script backups, and team export bundles.',
-      status: 'Not connected',
-      account: 'No bucket linked',
-      scopes: ['storage.objects.create', 'cloud-backup']
-    }
-  ],
-
-  notifications: [
-    { id: 'n-1', title: 'Outlier detected', desc: '"I Built My Own Local AI Assistant" crossed 142K views (+138% vs avg).', time: '2h ago', unread: true, nav: 'channel-intelligence' },
-    { id: 'n-2', title: 'Production due soon', desc: '"Solo Creator Notion Workflow" is in Editing and due Dec 6.', time: '5h ago', unread: true, nav: 'content-planner' },
-    { id: 'n-3', title: 'New content gap', desc: 'Regional Language AI Dubbing flagged as high-relevance opportunity.', time: '1d ago', unread: true, nav: 'content-research' }
+    { id: 'cal-1', date: '2026-12-06', title: 'AI मुळे शिक्षण पूर्णपणे बदलणार का?', language: 'Marathi', status: 'In Review' },
+    { id: 'cal-2', date: '2026-12-10', title: 'AI और भारत में शिक्षा (Hindi Release)', language: 'Hindi', status: 'Adapted' },
+    { id: 'cal-3', date: '2026-12-14', title: 'Will AI Change Education in India?', language: 'English', status: 'Planned' }
   ]
 };

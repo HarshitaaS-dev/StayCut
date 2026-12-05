@@ -1,131 +1,43 @@
 /* ==========================================================================
-   StayCut — Navigation & 5-Hub Sub-Router (All 17 Screens)
+   StayCut — App Router (13 Purpose-Built Views)
    ========================================================================== */
 
 window.StayCutNav = (function () {
-  const hubs = {
-    home: {
-      label: 'Home',
-      items: []
-    },
-    insights: {
-      label: 'Insights',
-      items: [
-        { id: 'channel-intelligence', label: 'Channel DNA', icon: 'sparkles' },
-        { id: 'analytics', label: 'Analytics', icon: 'bar-chart-3' },
-        { id: 'content-research', label: 'Research', icon: 'compass' },
-        { id: 'competitor-intelligence', label: 'Competitors', icon: 'radar' }
-      ]
-    },
-    create: {
-      label: 'Create',
-      items: [
-        { id: 'ai-studio', label: 'Video Workflow', icon: 'wand-2' },
-        { id: 'title-lab', label: 'Title Lab', icon: 'type' },
-        { id: 'hook-lab', label: 'Hook Lab', icon: 'zap' },
-        { id: 'script-studio', label: 'Script Studio', icon: 'file-text' },
-        { id: 'thumbnail-studio', label: 'Thumbnails', icon: 'image' },
-        { id: 'content-repurposing', label: 'Repurpose', icon: 'repeat' }
-      ]
-    },
-    plan: {
-      label: 'Plan',
-      items: [
-        { id: 'content-planner', label: 'Board', icon: 'kanban' },
-        { id: 'content-calendar', label: 'Calendar', icon: 'calendar-days' },
-        { id: 'content-library', label: 'Library', icon: 'folder-archive' },
-        { id: 'brand-voice', label: 'Brand Voice', icon: 'mic' }
-      ]
-    },
-    settings: {
-      label: 'Settings',
-      items: [
-        { id: 'settings', label: 'Preferences', icon: 'settings' },
-        { id: 'integrations', label: 'Integrations', icon: 'plug' }
-      ]
-    }
-  };
-
   const routes = {
-    'overview': { hub: 'home', section: 'HOME', title: 'Home', render: () => window.StayCutViews.overview() },
-    'channel-intelligence': { hub: 'insights', section: 'INSIGHTS', title: 'Insights', render: () => window.StayCutViews.channelIntelligence() },
-    'analytics': { hub: 'insights', section: 'INSIGHTS', title: 'Insights', render: () => window.StayCutViews.analytics() },
-    'content-research': { hub: 'insights', section: 'INSIGHTS', title: 'Insights', render: () => window.StayCutViews.contentResearch() },
-    'competitor-intelligence': { hub: 'insights', section: 'INSIGHTS', title: 'Insights', render: () => window.StayCutViews.competitorIntelligence() },
+    'home': { section: 'WORKSPACE', title: 'Home', render: () => window.StayCutViews.home() },
+    'create': { section: 'WORKSPACE', title: 'Create Content', render: () => window.StayCutViews.create() },
+    'projects': { section: 'WORKSPACE', title: 'My Projects', render: () => window.StayCutViews.projects() },
+    'language-studio': { section: 'WORKSPACE', title: 'Language Studio', render: () => window.StayCutViews['language-studio']() },
+    'library': { section: 'WORKSPACE', title: 'Content Library', render: () => window.StayCutViews.library() },
 
-    'ai-studio': { hub: 'create', section: 'CREATE', title: 'Create', render: () => window.StayCutViews.aiStudio() },
-    'title-lab': { hub: 'create', section: 'CREATE', title: 'Create', render: () => window.StayCutViews.titleLab() },
-    'hook-lab': { hub: 'create', section: 'CREATE', title: 'Create', render: () => window.StayCutViews.hookLab() },
-    'script-studio': { hub: 'create', section: 'CREATE', title: 'Create', render: () => window.StayCutViews.scriptStudio() },
-    'thumbnail-studio': { hub: 'create', section: 'CREATE', title: 'Create', render: () => window.StayCutViews.thumbnailStudio() },
-    'content-repurposing': { hub: 'create', section: 'CREATE', title: 'Create', render: () => window.StayCutViews.contentRepurposing() },
+    'script-studio': { section: 'CREATOR TOOLS', title: 'Script Studio', render: () => window.StayCutViews['script-studio']() },
+    'thumbnail-studio': { section: 'CREATOR TOOLS', title: 'Thumbnail Studio', render: () => window.StayCutViews['thumbnail-studio']() },
+    'repurposing': { section: 'CREATOR TOOLS', title: 'Content Repurposing', render: () => window.StayCutViews.repurposing() },
+    'calendar': { section: 'CREATOR TOOLS', title: 'Content Calendar', render: () => window.StayCutViews.calendar() },
 
-    'content-planner': { hub: 'plan', section: 'PLAN', title: 'Plan', render: () => window.StayCutViews.contentPlanner() },
-    'content-calendar': { hub: 'plan', section: 'PLAN', title: 'Plan', render: () => window.StayCutViews.contentCalendar() },
-    'content-library': { hub: 'plan', section: 'PLAN', title: 'Plan', render: () => window.StayCutViews.contentLibrary() },
-    'brand-voice': { hub: 'plan', section: 'PLAN', title: 'Plan', render: () => window.StayCutViews.brandVoice() },
+    'channel-analysis': { section: 'INTELLIGENCE', title: 'Channel Analysis', render: () => window.StayCutViews['channel-analysis']() },
 
-    'integrations': { hub: 'settings', section: 'SETTINGS', title: 'Settings', render: () => window.StayCutViews.integrations() },
-    'settings': { hub: 'settings', section: 'SETTINGS', title: 'Settings', render: () => window.StayCutViews.settings() }
+    'creator-voice': { section: 'SETTINGS', title: 'Creator Voice', render: () => window.StayCutViews['creator-voice']() },
+    'integrations': { section: 'SETTINGS', title: 'Integrations', render: () => window.StayCutViews.integrations() },
+    'preferences': { section: 'SETTINGS', title: 'Preferences', render: () => window.StayCutViews.preferences() }
   };
-
-  const activeCharts = [];
-
-  function registerChart(chartInstance) {
-    if (chartInstance) activeCharts.push(chartInstance);
-    return chartInstance;
-  }
-
-  function destroyCharts() {
-    while (activeCharts.length) {
-      const c = activeCharts.pop();
-      try { c.destroy(); } catch {}
-    }
-  }
 
   function closeMobileDrawer() {
     document.getElementById('sidebar')?.classList.remove('mobile-open');
     document.getElementById('sidebar-backdrop')?.classList.remove('active');
   }
 
-  function renderSubnav(hubKey, activeRoute) {
-    const subRoot = document.getElementById('hub-subnav-root');
-    if (!subRoot) return;
-    const hub = hubs[hubKey];
-    if (!hub || !hub.items.length) {
-      subRoot.classList.add('hidden');
-      subRoot.innerHTML = '';
-      return;
-    }
-    subRoot.classList.remove('hidden');
-    subRoot.innerHTML = `
-      <div class="hub-subnav">
-        ${hub.items.map((it) => `
-          <button class="hub-subnav-btn ${it.id === activeRoute ? 'active' : ''}" data-subnav="${it.id}">
-            <i data-lucide="${it.icon}"></i>
-            <span>${it.label}</span>
-          </button>
-        `).join('')}
-      </div>
-    `;
-    subRoot.querySelectorAll('[data-subnav]').forEach((btn) => {
-      btn.addEventListener('click', () => navigate(btn.dataset.subnav));
-    });
-  }
-
-  function navigate(navId, opts = {}) {
-    const target = routes[navId] ? navId : 'overview';
+  function navigate(navId) {
+    const target = routes[navId] ? navId : 'create';
     const route = routes[target];
 
-    window.StayCutStore.set({ activeNav: target, ...(opts.studioTab ? { studioTab: opts.studioTab } : {}) });
+    window.StayCutStore.set({ activeNav: target });
     if (window.location.hash !== '#' + target) {
       history.replaceState(null, '', '#' + target);
     }
 
-    // Highlight the active hub in the 5-item sidebar & mobile bottom nav
     document.querySelectorAll('.nav-item, .mobile-nav-btn').forEach((btn) => {
-      const matchesHub = btn.dataset.hub ? btn.dataset.hub === route.hub : btn.dataset.nav === target;
-      btn.classList.toggle('active', matchesHub);
+      btn.classList.toggle('active', btn.dataset.nav === target);
     });
 
     const secEl = document.getElementById('topbar-section');
@@ -134,9 +46,7 @@ window.StayCutNav = (function () {
     if (titleEl) titleEl.textContent = route.title;
 
     closeMobileDrawer();
-    destroyCharts();
 
-    renderSubnav(route.hub, target);
     const container = document.getElementById('app-content');
     if (container) {
       container.innerHTML = '';
@@ -155,19 +65,11 @@ window.StayCutNav = (function () {
       });
     });
 
-    const collapseBtn = document.getElementById('sidebar-collapse-btn');
     const sidebar = document.getElementById('sidebar');
-    collapseBtn?.addEventListener('click', () => {
+    document.getElementById('sidebar-collapse-btn')?.addEventListener('click', () => {
       const next = !sidebar.classList.contains('collapsed');
       sidebar.classList.toggle('collapsed', next);
       window.StayCutStore.set({ sidebarCollapsed: next });
-    });
-
-    document.querySelector('.brand-lockup')?.addEventListener('click', () => {
-      if (sidebar.classList.contains('collapsed')) {
-        sidebar.classList.remove('collapsed');
-        window.StayCutStore.set({ sidebarCollapsed: false });
-      }
     });
 
     document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
@@ -181,15 +83,9 @@ window.StayCutNav = (function () {
       sidebar.classList.add('collapsed');
     }
 
-    const initialHash = window.location.hash.replace('#', '');
-    const startRoute = routes[initialHash] ? initialHash : window.StayCutStore.get().activeNav;
-    navigate(startRoute);
+    const hashRoute = window.location.hash.replace('#', '');
+    navigate(routes[hashRoute] ? hashRoute : window.StayCutStore.get().activeNav || 'create');
   }
 
-  return {
-    routes,
-    navigate,
-    registerChart,
-    init
-  };
+  return { routes, navigate, init };
 })();
