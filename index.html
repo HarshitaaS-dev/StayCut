@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayCut — Your AI Production Crew</title>
+  <meta name="description" content="StayCut is an AI-powered production intelligence workspace for YouTube creators." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <a href="#overview" class="brand-lockup" data-nav="overview">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 6.5C4 5.12 5.12 4 6.5 4H12.5C13.88 4 15 5.12 15 6.5V10.5L20 7.5V16.5L15 13.5V17.5C15 18.88 13.88 20 12.5 20H6.5C5.12 20 4 18.88 4 17.5V6.5Z"
+                stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M8.5 9.5L12 12L8.5 14.5V9.5Z" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">StayCut</span>
+            <span class="brand-tag">PRODUCTION OS</span>
+          </div>
+        </a>
+        <button id="sidebar-collapse-btn" class="icon-btn sidebar-collapse-btn" title="Collapse sidebar ( [ )"
+          aria-label="Collapse sidebar">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </div>
+
+      <!-- Workspace Selector -->
+      <div class="workspace-switcher-wrap">
+        <button id="workspace-switcher-btn" class="workspace-switcher" aria-haspopup="listbox" aria-expanded="false">
+          <div class="workspace-avatar" id="ws-avatar">AC</div>
+          <div class="workspace-meta">
+            <span class="workspace-name" id="ws-name">Aarav Creates</span>
+            <span class="workspace-sub" id="ws-sub">Tech &amp; AI · Demo</span>
+          </div>
+          <i data-lucide="chevrons-up-down" class="workspace-chevron"></i>
+        </button>
+        <div id="workspace-dropdown" class="dropdown-menu workspace-dropdown hidden" role="listbox"></div>
+      </div>
+
+      <!-- Navigation (5 Clear Hubs) -->
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-section">
+          <button class="nav-item nav-item-lg active" data-nav="overview" data-hub="home" data-tooltip="Home">
+            <i data-lucide="home"></i><span>Home</span>
+          </button>
+          <button class="nav-item nav-item-lg" data-nav="channel-intelligence" data-hub="insights"
+            data-tooltip="Insights">
+            <i data-lucide="bar-chart-3"></i><span>Insights</span>
+          </button>
+          <button class="nav-item nav-item-lg" data-nav="ai-studio" data-hub="create" data-tooltip="Create">
+            <i data-lucide="wand-2"></i><span>Create</span>
+          </button>
+          <button class="nav-item nav-item-lg" data-nav="content-planner" data-hub="plan" data-tooltip="Plan">
+            <i data-lucide="kanban"></i><span>Plan</span>
+          </button>
+          <button class="nav-item nav-item-lg" data-nav="settings" data-hub="settings" data-tooltip="Settings">
+            <i data-lucide="settings"></i><span>Settings</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- User Profile Footer -->
+      <div class="sidebar-footer">
+        <button class="user-profile-btn" data-nav="settings" title="Account &amp; Profile Settings">
+          <div class="user-avatar">AA</div>
+          <div class="user-info">
+            <span class="user-name">Aarav Sharma</span>
+            <span class="user-handle">Demo Workspace</span>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Open navigation">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="topbar-title-group">
+            <h1 class="topbar-title" id="topbar-title">Home</h1>
+            <span class="topbar-section hidden" id="topbar-section">WORKSPACE</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="global-search-btn" class="search-trigger" aria-label="Global search">
+            <i data-lucide="search"></i>
+            <span class="search-placeholder">Search...</span>
+            <kbd class="kbd">Ctrl K</kbd>
+          </button>
+
+          <div class="lang-pill-wrap" title="Active generation language">
+            <select id="global-lang-select" class="lang-select" aria-label="Generation language">
+              <option value="English">EN</option>
+              <option value="Hindi">HI</option>
+              <option value="Marathi">MR</option>
+            </select>
+          </div>
+
+          <div class="notifications-wrap">
+            <button id="notifications-btn" class="icon-btn" aria-label="Notifications" title="Notifications">
+              <i data-lucide="bell"></i>
+              <span id="notif-badge" class="notif-badge">3</span>
+            </button>
+            <div id="notifications-popover" class="popover notifications-popover hidden"></div>
+          </div>
+
+          <button id="quick-create-btn" class="btn btn-primary btn-sm">
+            <i data-lucide="plus"></i>
+            <span>New Video</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hub Sub-Navigation -->
+      <div id="hub-subnav-root" class="hub-subnav-root hidden"></div>
+
+      <!-- Main Workspace View -->
+      <main id="app-content" class="app-content" tabindex="-1"></main>
+
+      <!-- Mobile Bottom Navigation -->
+      <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+        <button class="mobile-nav-btn" data-nav="overview" data-hub="home">
+          <i data-lucide="home"></i><span>Home</span>
+        </button>
+        <button class="mobile-nav-btn" data-nav="channel-intelligence" data-hub="insights">
+          <i data-lucide="bar-chart-3"></i><span>Insights</span>
+        </button>
+        <button class="mobile-nav-btn mobile-nav-create" data-nav="ai-studio" data-hub="create">
+          <i data-lucide="wand-2"></i><span>Create</span>
+        </button>
+        <button class="mobile-nav-btn" data-nav="content-planner" data-hub="plan">
+          <i data-lucide="kanban"></i><span>Plan</span>
+        </button>
+        <button class="mobile-nav-btn" data-nav="settings" data-hub="settings">
+          <i data-lucide="settings"></i><span>Settings</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast Root -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- App Scripts -->
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/crew.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/intelligence.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/research.js" defer></script>
+  <script src="js/studio.js" defer></script>
+  <script src="js/planner.js" defer></script>
+  <script src="js/library.js" defer></script>
+  <script src="js/settings.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>
+
+
+
+
+git config --global --unset user.name
+git config --global --unset user.email
