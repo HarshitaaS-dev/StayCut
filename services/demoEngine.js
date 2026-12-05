@@ -8,6 +8,11 @@ function isEducationDemoTopic(topic = '') {
   return t.includes('education') || t.includes('शिक्षण') || t.includes('ai will change');
 }
 
+function isAppBuildTopic(topic = '') {
+  const t = topic.toLowerCase();
+  return t.includes('app') || t.includes('अ‍ॅप') || t.includes('website') || t.includes('build');
+}
+
 export function demoDirections({ creatorVoice, idea }) {
   const topic = (idea?.topic || 'How AI will change education in India').trim();
   const lang = idea?.language || 'Marathi';
@@ -124,6 +129,16 @@ export function demoTitles({ creatorVoice, idea, selectedDirection }) {
         { id: 't-4', category: 'Documentary', title: 'भारतीय शाळा आणि AI: पुढच्या ५ वर्षांत काय घडणार?' },
         { id: 't-5', category: 'Emotional', title: 'गावातील विद्यार्थ्यांसाठी AI वरदान ठरणार का?' },
         { id: 't-6', category: 'Entertaining', title: 'परीक्षा, ट्युशन आणि AI — विद्यार्थ्यांसाठी खरं सत्य!' }
+      ];
+    }
+    if (isAppBuildTopic(topic)) {
+      return [
+        { id: 't-1', category: 'Curiosity', title: 'कोडिंगशिवाय AI वापरून स्वतःचं अ‍ॅप कसं बनवायचं?' },
+        { id: 't-2', category: 'Educational', title: 'फक्त १५ मिनिटांत AI ने अ‍ॅप तयार करा (संपूर्ण मराठी गाइड)' },
+        { id: 't-3', category: 'Storytelling', title: 'मी AI च्या मदतीने माझं पहिलं अ‍ॅप बनवलं — अनुभव पहा!' },
+        { id: 't-4', category: 'Documentary', title: 'AI ने अ‍ॅप बनवणं खरंच सोपं आहे का? थेट चाचणी' },
+        { id: 't-5', category: 'Emotional', title: 'आता प्रत्येक विद्यार्थी स्वतःचं स्टार्टअप अ‍ॅप बनवू शकतो!' },
+        { id: 't-6', category: 'Entertaining', title: 'AI ला सांगितलं "माझ्यासाठी अ‍ॅप बनव" — पुढे काय झालं पहा!' }
       ];
     }
     return [

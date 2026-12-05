@@ -18,67 +18,83 @@ window.StayCutViews.home = function () {
   root.innerHTML = `
     <div class="page-header">
       <div>
-        <h2 class="page-title">Welcome back, ${UI.escapeHtml(st.creatorProfile.name)}</h2>
-        <p class="page-subtitle">Your ideas. Every language. One connected creative workflow (${UI.escapeHtml(st.creatorProfile.primaryLanguage)} primary).</p>
+        <h2 class="page-title">Hi ${UI.escapeHtml(st.creatorProfile.name)}</h2>
+        <p class="page-subtitle">One idea → <span class="hl">complete video</span> in <span class="hl-pill">${UI.escapeHtml(st.creatorProfile.primaryLanguage)}</span>, Hindi &amp; English.</p>
       </div>
       <div class="page-actions">
-        <button class="btn btn-secondary btn-sm" onclick="window.StayCutNav.navigate('language-studio')"><i data-lucide="languages"></i> Language Studio</button>
-        <button class="btn btn-primary btn-sm" onclick="window.StayCutNav.navigate('create')"><i data-lucide="sparkles"></i> Open Create Engine</button>
+        <button class="btn btn-secondary btn-sm" onclick="window.StayCutNav.navigate('language-studio')"><i data-lucide="languages"></i> Languages</button>
+        <button class="btn btn-primary btn-sm" onclick="window.StayCutNav.navigate('create')"><i data-lucide="sparkles"></i> Create Video</button>
       </div>
     </div>
 
-    ${UI.engineBanner()}
-
-    <!-- Start a New Multilingual Idea -->
-    <div class="card mb-4" style="border-color:rgba(124,92,255,0.3);">
-      <div class="card-title mb-1">Start a new video workflow</div>
-      <p class="text-xs text-secondary mb-3">Enter one topic and let StayCut take you from Creative Direction → Regional Titles → Connected Package → Multilingual Adaptation.</p>
+    <!-- Start New Video -->
+    <div class="card mb-4" style="border-color:rgba(99,68,245,0.28);">
+      <div class="flex items-center justify-between wrap gap-2 mb-3">
+        <div class="card-title">Start a <span class="hl">new video</span></div>
+        <span class="badge badge-accent">Idea → Title → Script → Thumbnail → Languages</span>
+      </div>
       <div class="flex wrap gap-2">
-        <input id="hm-new-topic" class="input" style="flex:1;min-width:230px;" placeholder="e.g. How AI helps small-town Indian freelancers..." />
+        <input id="hm-new-topic" class="input" style="flex:1;min-width:220px;" placeholder="Enter rough idea (e.g. AI in Indian Schools)..." />
         <select id="hm-new-lang" class="select" style="width:auto;">
           <option value="Marathi" ${st.creatorProfile.primaryLanguage === 'Marathi' ? 'selected' : ''}>Marathi (मराठी)</option>
           <option value="Hindi" ${st.creatorProfile.primaryLanguage === 'Hindi' ? 'selected' : ''}>Hindi (हिन्दी)</option>
           <option value="English" ${st.creatorProfile.primaryLanguage === 'English' ? 'selected' : ''}>English</option>
         </select>
-        <button class="btn btn-primary btn-sm" id="hm-start-btn">Start Workflow →</button>
+        <button class="btn btn-primary btn-sm" id="hm-start-btn">Start →</button>
       </div>
     </div>
 
-    <div class="grid grid-2 mb-4">
-      <!-- Resume Active Workflow -->
+    <!-- Visual Step Progress on Active Project -->
+    <div class="grid grid-2">
+      <!-- Active Project -->
       <div class="card card-hover flex-col justify-between">
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="badge badge-accent">Active Project · Stage ${activeProj.stage}/7</span>
+            <span class="badge badge-accent">Active · Step ${activeProj.stage}/7</span>
             <span class="badge badge-neutral">${UI.escapeHtml(activeProj.idea.language)}</span>
           </div>
-          <h3 class="fw-600 mb-1" style="font-size:17px;">${UI.escapeHtml(activeProj.selectedTitle || activeProj.idea.topic)}</h3>
-          <p class="text-xs text-secondary mb-3">Topic: ${UI.escapeHtml(activeProj.idea.topic)}</p>
+          <h3 class="fw-600 mb-2" style="font-size:16px;">${UI.escapeHtml(activeProj.selectedTitle || activeProj.idea.topic)}</h3>
+          <div style="height:6px;background:var(--bg-surface-2);border-radius:99px;overflow:hidden;margin-bottom:10px;">
+            <div style="height:100%;width:${Math.round((activeProj.stage / 7) * 100)}%;background:var(--accent-primary);border-radius:99px;"></div>
+          </div>
           <div class="flex wrap gap-2 mb-3">
-            <span class="badge ${activeProj.package ? 'badge-success' : 'badge-neutral'}">Script &amp; Desc</span>
-            <span class="badge ${Object.keys(activeProj.adaptations || {}).length ? 'badge-success' : 'badge-neutral'}">Adapted: ${Object.keys(activeProj.adaptations || {}).join(', ') || 'None yet'}</span>
+            <span class="badge badge-neutral"><i data-lucide="type" style="width:11px;height:11px;"></i> Title</span>
+            <span class="badge badge-neutral"><i data-lucide="file-text" style="width:11px;height:11px;"></i> Script</span>
+            <span class="badge badge-neutral"><i data-lucide="image" style="width:11px;height:11px;"></i> Thumbnail</span>
+            <span class="badge badge-neutral"><i data-lucide="languages" style="width:11px;height:11px;"></i> 3 Languages</span>
           </div>
         </div>
         <div class="flex gap-2">
-          <button class="btn btn-primary btn-sm" onclick="window.StayCutNav.navigate('create')">Resume in Creation Engine →</button>
-          <button class="btn btn-secondary btn-sm" onclick="window.StayCutNav.navigate('script-studio')">Edit Script</button>
+          <button class="btn btn-primary btn-sm" onclick="window.StayCutNav.navigate('create')">Continue →</button>
+          <button class="btn btn-secondary btn-sm" onclick="window.StayCutNav.navigate('projects')">Projects (${st.projects.length})</button>
         </div>
       </div>
 
-      <!-- Creator Voice & Language Focus -->
+      <!-- Visual Quick Tools -->
       <div class="card flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="badge badge-blue">Creator Voice Active</span>
+          <div class="flex items-center justify-between mb-3">
+            <span class="card-title">Creator <span class="hl">Voice &amp; Tools</span></span>
             <button class="btn btn-ghost btn-xs" onclick="window.StayCutNav.navigate('creator-voice')">Edit Voice</button>
           </div>
-          <div class="fw-600 mb-1" style="font-size:16px;">${UI.escapeHtml(st.creatorVoice.name)}</div>
-          <p class="text-xs text-secondary mb-3">${UI.escapeHtml(st.creatorVoice.personality)} · ${UI.escapeHtml(st.creatorVoice.storytellingStyle)}</p>
-          <div class="text-xs text-muted">Target languages: <strong>${st.creatorProfile.targetLanguages.join(' · ')}</strong></div>
-        </div>
-        <div class="flex gap-2 mt-3">
-          <button class="btn btn-secondary btn-sm" onclick="window.StayCutNav.navigate('projects')">All Projects (${st.projects.length})</button>
-          <button class="btn btn-ghost btn-sm" onclick="window.StayCutNav.navigate('channel-analysis')">Channel Analysis (Secondary)</button>
+          <div class="grid grid-2" style="gap:10px;">
+            <button class="card card-hover" style="padding:12px;text-align:left;background:var(--bg-surface-2);" onclick="window.StayCutNav.navigate('language-studio')">
+              <i data-lucide="languages" style="width:18px;height:18px;color:var(--accent-primary);"></i>
+              <div class="fw-600 text-xs mt-2">Language Studio</div>
+            </button>
+            <button class="card card-hover" style="padding:12px;text-align:left;background:var(--bg-surface-2);" onclick="window.StayCutNav.navigate('script-studio')">
+              <i data-lucide="file-text" style="width:18px;height:18px;color:var(--accent-blue);"></i>
+              <div class="fw-600 text-xs mt-2">Script Editor</div>
+            </button>
+            <button class="card card-hover" style="padding:12px;text-align:left;background:var(--bg-surface-2);" onclick="window.StayCutNav.navigate('thumbnail-studio')">
+              <i data-lucide="image" style="width:18px;height:18px;color:var(--accent-primary);"></i>
+              <div class="fw-600 text-xs mt-2">Thumbnails</div>
+            </button>
+            <button class="card card-hover" style="padding:12px;text-align:left;background:var(--bg-surface-2);" onclick="window.StayCutNav.navigate('channel-analysis')">
+              <i data-lucide="bar-chart-2" style="width:18px;height:18px;color:var(--text-secondary);"></i>
+              <div class="fw-600 text-xs mt-2">Insights</div>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -511,17 +527,10 @@ window.StayCutViews.preferences = function () {
       </div>
 
       <div class="card flex-col gap-3">
-        <div class="card-title">Appearance &amp; Demo Data</div>
-        <div class="field">
-          <label class="field-label">Theme</label>
-          <div class="tabs">
-            <button class="tab-btn ${st.theme === 'dark' ? 'active' : ''}" id="pf-dark">Dark</button>
-            <button class="tab-btn ${st.theme === 'light' ? 'active' : ''}" id="pf-light">Light (Apple Clean)</button>
-          </div>
-        </div>
-        <div class="divider"></div>
+        <div class="card-title">Demo Workspace &amp; Tour</div>
+        <p class="text-xs text-secondary">Reset the preloaded Marathi creator demo or revisit the StayCut product tour.</p>
         <div class="flex wrap gap-2">
-          <button class="btn btn-secondary btn-sm" id="pf-landing">View Marketing Landing Page</button>
+          <button class="btn btn-secondary btn-sm" id="pf-landing">View Product Tour</button>
           <button class="btn btn-danger btn-sm" id="pf-reset">Reset Marathi Demo Data</button>
         </div>
       </div>
@@ -529,8 +538,6 @@ window.StayCutViews.preferences = function () {
   `;
   UI.renderIcons();
 
-  document.getElementById('pf-dark')?.addEventListener('click', () => { window.StayCutApp.setTheme('dark'); window.StayCutViews.preferences(); });
-  document.getElementById('pf-light')?.addEventListener('click', () => { window.StayCutApp.setTheme('light'); window.StayCutViews.preferences(); });
   document.getElementById('pf-landing')?.addEventListener('click', () => window.StayCutApp.showLanding());
   document.getElementById('pf-save')?.addEventListener('click', () => {
     store.update((s) => {

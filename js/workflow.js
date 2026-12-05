@@ -59,11 +59,11 @@ window.StayCutViews.create = function () {
     root.innerHTML = `
       <div class="page-header">
         <div>
-          <h2 class="page-title">Create Video Project</h2>
-          <p class="page-subtitle">Follow the step-by-step flow · Language: <strong>${UI.escapeHtml(proj.idea.language)}</strong> · Voice: ${UI.escapeHtml(voice.name)}</p>
+          <h2 class="page-title">Create <span class="hl">Video Project</span></h2>
+          <p class="page-subtitle">Language: <span class="hl-pill">${UI.escapeHtml(proj.idea.language)}</span> · Voice: ${UI.escapeHtml(voice.name)}</p>
         </div>
         <div class="page-actions">
-          <button class="btn btn-secondary btn-sm" id="wf-new-btn"><i data-lucide="plus"></i> New Rough Idea</button>
+          <button class="btn btn-secondary btn-sm" id="wf-new-btn"><i data-lucide="plus"></i> New Idea</button>
         </div>
       </div>
 
@@ -120,9 +120,13 @@ window.StayCutViews.create = function () {
               </select>
             </div>
           </div>
-          <div class="field mb-4">
+          <div class="field mb-3">
             <label class="field-label">Notes / Angle (Optional)</label>
             <textarea id="s1-rough" class="textarea" rows="2" placeholder="What should viewers take away?">${UI.escapeHtml(proj.idea.roughIdea)}</textarea>
+          </div>
+          <div class="flex wrap gap-2 mb-4">
+            <button class="btn btn-secondary btn-xs s1-preset" data-topic="How to make an app using AI" data-rough="Step-by-step Marathi walkthrough showing how anyone can build an app with AI in 15 minutes.">Use: How to make an app using AI</button>
+            <button class="btn btn-secondary btn-xs s1-preset" data-topic="How AI will change education in India" data-rough="Honest Marathi explainer for students and parents.">Use: AI in Indian Education</button>
           </div>
           <div class="flex justify-between items-center">
             <span class="text-xs text-muted">Step 1 of 7</span>
@@ -388,8 +392,19 @@ window.StayCutViews.create = function () {
       b.addEventListener('click', () => setStage(Number(b.dataset.step)));
     });
     document.getElementById('wf-new-btn')?.addEventListener('click', () => {
-      store.createNewProject({ topic: '' });
+      store.createNewProject({
+        topic: 'How to make an app using AI',
+        roughIdea: 'Step-by-step Marathi walkthrough showing how anyone can build an app with AI in 15 minutes.',
+        language: 'Marathi'
+      });
       setStage(1);
+    });
+
+    root.querySelectorAll('.s1-preset').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.getElementById('s1-topic').value = b.dataset.topic;
+        document.getElementById('s1-rough').value = b.dataset.rough;
+      });
     });
 
     const syncAllTools = () => {

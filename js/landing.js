@@ -78,7 +78,6 @@ window.StayCutLanding = (function () {
             <a href="#lp-voice">Creator Voice</a>
           </nav>
           <div class="flex items-center gap-2">
-            <button class="icon-btn" id="lp-theme-btn" title="Toggle theme"><i data-lucide="sun-moon"></i></button>
             <button class="btn btn-ghost btn-sm" id="lp-login-btn">Sign in</button>
             <button class="btn btn-primary btn-sm" id="lp-start-top">Start Creating</button>
           </div>
@@ -87,12 +86,37 @@ window.StayCutLanding = (function () {
 
       <!-- Hero -->
       <section class="landing-section landing-hero">
-        <div class="hero-eyebrow"><i data-lucide="languages" style="width:14px;height:14px;color:var(--accent-violet);"></i> Built for regional-language YouTube creators</div>
-        <h1 class="hero-headline">Create beyond language barriers.</h1>
-        <p class="hero-sub">Your ideas deserve to be heard in every language. Turn one idea into complete, publish-ready content with AI that understands your language, audience and creative style.</p>
+        <div class="hero-eyebrow"><i data-lucide="languages" style="width:14px;height:14px;color:var(--accent-violet);"></i> Regional-First YouTube Studio</div>
+        <h1 class="hero-headline">Create beyond <span class="hl">language barriers</span>.</h1>
+        <p class="hero-sub"><span class="hl-pill">One idea</span> → <span class="hl">Marathi, Hindi &amp; English</span> title, script, thumbnail &amp; Shorts.</p>
         <div class="hero-ctas">
           <button class="btn btn-primary btn-lg" id="lp-start-hero">Start Creating <i data-lucide="arrow-right"></i></button>
           <button class="btn btn-secondary btn-lg" id="lp-demo-hero"><i data-lucide="play"></i> Explore Marathi Demo</button>
+        </div>
+
+        <!-- Visual Pipeline Graphic -->
+        <div style="max-width:760px;margin:0 auto 28px;overflow-x:auto;">
+          <svg viewBox="0 0 760 88" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:520px;height:auto;">
+            <rect x="2" y="14" width="122" height="58" rx="12" fill="#FFFFFF" stroke="#E4E4E7"/>
+            <text x="63" y="39" text-anchor="middle" fill="#6344F5" font-size="11" font-weight="700">01 · IDEA</text>
+            <text x="63" y="56" text-anchor="middle" fill="#111114" font-size="12" font-weight="600">Rough Topic</text>
+            <path d="M130 43H152" stroke="#A1A1AA" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="158" y="14" width="122" height="58" rx="12" fill="#FFFFFF" stroke="#E4E4E7"/>
+            <text x="219" y="39" text-anchor="middle" fill="#6344F5" font-size="11" font-weight="700">02 · TITLE</text>
+            <text x="219" y="56" text-anchor="middle" fill="#111114" font-size="12" font-weight="600">मराठी Hook</text>
+            <path d="M286 43H308" stroke="#A1A1AA" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="314" y="14" width="122" height="58" rx="12" fill="#FFFFFF" stroke="#E4E4E7"/>
+            <text x="375" y="39" text-anchor="middle" fill="#6344F5" font-size="11" font-weight="700">03 · SCRIPT</text>
+            <text x="375" y="56" text-anchor="middle" fill="#111114" font-size="12" font-weight="600">Full Package</text>
+            <path d="M442 43H464" stroke="#A1A1AA" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="470" y="14" width="128" height="58" rx="12" fill="#FFFFFF" stroke="#E4E4E7"/>
+            <text x="534" y="39" text-anchor="middle" fill="#2563EB" font-size="11" font-weight="700">04 · ADAPT</text>
+            <text x="534" y="56" text-anchor="middle" fill="#111114" font-size="12" font-weight="600">मराठी · हिन्दी · EN</text>
+            <path d="M604 43H626" stroke="#A1A1AA" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="632" y="14" width="126" height="58" rx="12" fill="#6344F5"/>
+            <text x="695" y="39" text-anchor="middle" fill="#E0E7FF" font-size="11" font-weight="700">05 · READY</text>
+            <text x="695" y="56" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">Video Project</text>
+          </svg>
         </div>
 
         <!-- Visual Hero Experience: Connected Multilingual Workflow -->

@@ -45,12 +45,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         () => showSurface('auth'),
         () => {
           store.set({ isDemoLoggedIn: true, activeProjectId: window.StayCutData.exampleProject.id });
-          showSurface('app', 'create');
+          showSurface('app', 'home');
         }
       );
     } else if (name === 'auth') {
       window.StayCutAuth.renderLogin(
-        () => showSurface('app', 'create'),
+        () => showSurface('app', 'home'),
         () => showSurface('landing')
       );
     } else if (name === 'app') {
@@ -108,20 +108,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   window.StayCutApp = {
-    setTheme,
-    toggleTheme,
     showLanding: () => showSurface('landing')
   };
 
-  setTheme(store.get().theme || 'dark');
   await window.StayCutAPI.checkHealth();
 
-  document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleTheme);
   document.getElementById('global-search-btn')?.addEventListener('click', openSearchModal);
   document.getElementById('view-landing-btn')?.addEventListener('click', () => showSurface('landing'));
   document.getElementById('brand-home-btn')?.addEventListener('click', () => showSurface('landing'));
   document.getElementById('new-project-btn')?.addEventListener('click', () => {
-    store.createNewProject({ topic: '' });
+    store.createNewProject({
+      topic: 'How to make an app using AI',
+      roughIdea: 'Step-by-step Marathi walkthrough showing how anyone can build a working app with AI in 15 minutes.',
+      language: 'Marathi'
+    });
     nav.navigate('create');
   });
 

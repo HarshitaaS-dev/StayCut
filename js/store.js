@@ -9,7 +9,7 @@
   function defaultState() {
     return {
       surface: 'landing', // 'landing' | 'auth' | 'onboarding' | 'app'
-      activeNav: 'create',
+      activeNav: 'home',
       sidebarCollapsed: false,
       theme: 'dark',
       isDemoLoggedIn: false,
@@ -90,8 +90,8 @@
         status: 'Draft',
         stage: 1,
         idea: {
-          topic: idea.topic || '',
-          roughIdea: idea.roughIdea || '',
+          topic: idea.topic !== undefined ? idea.topic : 'How to make an app using AI',
+          roughIdea: idea.roughIdea !== undefined ? idea.roughIdea : 'Step-by-step Marathi walkthrough showing how anyone can build a working app with AI in 15 minutes.',
           reference: idea.reference || '',
           audience: idea.audience || state.creatorProfile.audience,
           platform: idea.platform || 'YouTube',

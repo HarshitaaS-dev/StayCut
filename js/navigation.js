@@ -124,7 +124,7 @@ window.StayCutNav = (function () {
     }
 
     const hashRoute = window.location.hash.replace('#', '');
-    navigate(routes[hashRoute] ? hashRoute : window.StayCutStore.get().activeNav || 'create');
+    navigate(routes[hashRoute] ? hashRoute : window.StayCutStore.get().activeNav || 'home');
   }
 
   return { routes, navigate, init };

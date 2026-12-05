@@ -31,11 +31,11 @@
 
   .mobile-bottom-nav {
     display: flex; align-items: center; justify-content: space-around;
-    position: fixed; bottom: 0; left: 0; right: 0; height: 62px;
-    background: rgba(13, 13, 17, 0.94); backdrop-filter: blur(14px);
+    position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(14px);
     border-top: 1px solid var(--border-subtle); z-index: 45; padding: 0 6px;
+    box-shadow: 0 -4px 20px rgba(17, 17, 20, 0.05);
   }
-  html.light .mobile-bottom-nav { background: rgba(251, 251, 253, 0.94); }
   .mobile-nav-btn {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 3px; font-size: 10.5px; font-weight: 500; color: var(--text-muted);
@@ -53,8 +53,13 @@
   .topbar-section, .topbar-sep, .demo-workspace-pill, .hide-sm { display: none; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   #new-project-btn span { display: none; }
-  .landing-section { padding: 48px 18px; }
-  .hero-showcase { padding: 16px; }
+  .landing-section { padding: 40px 16px; }
+  .hero-showcase { padding: 14px; }
   .auth-card { padding: 22px 18px; }
   .calendar-cell { min-height: 74px; padding: 5px; }
+  .input, .select, .btn { min-height: 40px; }
+  .page-header { margin-bottom: 16px; }
+  .page-actions { width: 100%; }
+  .page-actions .btn { flex: 1; }
+  .card { padding: 16px; }
 }
